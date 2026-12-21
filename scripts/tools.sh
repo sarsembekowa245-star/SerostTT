@@ -19,3 +19,9 @@ fetch "$maven/jakewharton/android/repackaged/dalvik-dx/14.0.0_r21/dalvik-dx-14.0
 fetch "$maven/google/android/android/4.1.1.4/android-4.1.1.4.jar" 84072541cbb711eff89f7277100ff854929a446dba7ceb1b195c340e0b4fd3cb
 unzip -o aapt2-8.7.3-12006047-linux.jar aapt2
 chmod +x aapt2
+mkdir -p dex
+cd dex
+central=https://repo.maven.apache.org/maven2
+fetch "$central/org/smali/dexlib2/2.5.2/dexlib2-2.5.2.jar" 5a5c8982d8bd7d6e3bb1a0713049e3c78b719ec32b20f6b619885cec30a0dd61
+fetch "$central/com/google/guava/guava/27.1-android/guava-27.1-android.jar" 686404f2d1d4d221911f96bd627ff60dac2226a5dfa6fb8ba517073eb97ec0ef
+fetch "$central/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.jar" 766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7
