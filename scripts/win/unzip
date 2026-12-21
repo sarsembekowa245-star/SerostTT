@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Минимальный unzip для Windows (реализация на Python: p, t, l/v, o).
+exec python "$(dirname "$0")/unzip.py" "$@"

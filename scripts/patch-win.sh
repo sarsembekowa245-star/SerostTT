@@ -1,8 +1,19 @@
 #!/usr/bin/env bash
 # Windows-адаптация patch.sh: те же шаги, но пути для JVM в формате C:/... и ';' в classpath.
+# Нужен JDK 21 (через JAVA_HOME или javac в PATH) и Node.js.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-export PATH="/e/tools/shim:/e/tools/jdk-21.0.13.1+2/bin:$PATH"
+if [[ -n ${JAVA_HOME:-} ]]; then export PATH="$JAVA_HOME/bin:$PATH"; fi
+command -v javac >/dev/null || { echo "Не найден javac: установите JDK 21 и задайте JAVA_HOME" >&2; exit 1; }
+export PATH="$PWD/scripts/win:$PATH"
+chmod +x scripts/win/unzip 2>/dev/null || true
+mkdir -p .tools
+if [[ ! -f .tools/aapt2.exe ]]; then
+    echo "Скачиваю aapt2 для Windows..."
+    curl --fail --location --retry 2 -o .tools/aapt2-windows.jar \
+        https://dl.google.com/dl/android/maven2/com/android/tools/build/aapt2/8.7.3-12006047/aapt2-8.7.3-12006047-windows.jar
+    (cd .tools && unzip -o aapt2-windows.jar aapt2.exe)
+fi
 node scripts/check-apk.mjs Tiktok.apk
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
