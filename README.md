@@ -1,2 +1,2 @@
-# HuegloTT
+# SerostTT
 tiktok mod
