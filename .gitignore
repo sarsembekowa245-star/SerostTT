@@ -1,8 +1,5 @@
 *.apk
 *.apks
 *.jks
-*.keystore
-.tools/
 dist/
-
 __pycache__/
