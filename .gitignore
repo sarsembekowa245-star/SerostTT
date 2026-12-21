@@ -4,3 +4,5 @@
 *.keystore
 .tools/
 dist/
+
+__pycache__/
