@@ -1,1 +1,6 @@
-/build
+*.apk
+*.apks
+*.jks
+*.keystore
+.tools/
+dist/
