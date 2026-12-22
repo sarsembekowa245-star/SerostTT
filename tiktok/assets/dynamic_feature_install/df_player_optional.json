@@ -1,0 +1,13 @@
+{
+    "moduleName": "df_player_optional",
+    "projectPath": ":df_player_optional",
+    "packageName": "com.ss.android.ugc.aweme.df_player_optional",
+    "className": "com.zhiliaoapp.musically.generated.featurecheck.DynamicFeatureLoadProbe_df_player_optional",
+    "soName": "starship_subset",
+    "spiProviderProjects": [
+        ":df_player_optional"
+    ],
+    "serviceKeys": [
+        "com.ss.android.ugc.aweme.video.IPlayerOptionalDFService"
+    ]
+}

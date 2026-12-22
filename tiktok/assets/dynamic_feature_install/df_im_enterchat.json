@@ -1,0 +1,13 @@
+{
+    "moduleName": "df_im_enterchat",
+    "projectPath": ":df_im_enterchat",
+    "packageName": "com.ss.android.ugc.aweme.df_im_enterchat",
+    "className": "com.zhiliaoapp.musically.generated.featurecheck.DynamicFeatureLoadProbe_df_im_enterchat",
+    "soName": "dex_df_im_enterchat",
+    "spiProviderProjects": [
+        
+    ],
+    "serviceKeys": [
+        
+    ]
+}

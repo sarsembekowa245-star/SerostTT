@@ -1,0 +1,13 @@
+{
+    "moduleName": "df_pipo_external_payments",
+    "projectPath": ":df_pipo_external_payments",
+    "packageName": "com.ss.android.ugc.aweme.df_pipo_external_payments",
+    "className": "com.zhiliaoapp.musically.generated.featurecheck.DynamicFeatureLoadProbe_df_pipo_external_payments",
+    "soName": "dex_df_pipo_external_payments",
+    "spiProviderProjects": [
+        ":df_pipo_external_payments"
+    ],
+    "serviceKeys": [
+        "com.ss.android.ugc.aweme.pipo.payments.IPipoExternalPaymentsService"
+    ]
+}

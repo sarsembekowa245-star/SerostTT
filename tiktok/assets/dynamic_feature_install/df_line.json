@@ -1,0 +1,13 @@
+{
+    "moduleName": "df_line",
+    "projectPath": ":df_line",
+    "packageName": "com.ss.android.ugc.aweme.df_line",
+    "className": "com.zhiliaoapp.musically.generated.featurecheck.DynamicFeatureLoadProbe_df_line",
+    "soName": "dex_df_line",
+    "spiProviderProjects": [
+        ":df_line"
+    ],
+    "serviceKeys": [
+        "com.bytedance.tpsw.api.line.ILineService"
+    ]
+}

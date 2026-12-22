@@ -1,0 +1,13 @@
+{
+    "moduleName": "df_vmsdk",
+    "projectPath": ":df_vmsdk",
+    "packageName": "com.bytedance.tiktok.vmsdk",
+    "className": "com.zhiliaoapp.musically.generated.featurecheck.DynamicFeatureLoadProbe_df_vmsdk",
+    "soName": "napi_v8",
+    "spiProviderProjects": [
+        
+    ],
+    "serviceKeys": [
+        
+    ]
+}

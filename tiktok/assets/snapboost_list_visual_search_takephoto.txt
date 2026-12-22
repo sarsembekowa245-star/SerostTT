@@ -1,0 +1,8 @@
+com.ss.android.ugc.aweme.search.pages.visualsearch.takephoto.fragment.VisualSearchTakePhotoFragment
+com.ss.android.ugc.aweme.search.pages.visualsearch.takephoto.camera.CameraPreviewAssem
+com.ss.android.ugc.aweme.search.pages.visualsearch.takephoto.camera.CameraGestureAssem
+com.ss.android.ugc.aweme.search.pages.visualsearch.takephoto.camera.OptimizedCameraHolder
+com.ss.android.ugc.aweme.search.pages.visualsearch.takephoto.camera.VESDKPreheater
+com.ss.android.ugc.aweme.search.pages.visualsearch.takephoto.camera.view.TakePhotoGestureLayout
+com.ss.android.ugc.aweme.search.pages.visualsearch.takephoto.permission.PermissionGuideAssem
+com.ss.android.ugc.aweme.search.pages.visualsearch.takephoto.vm.VisualSearchTakePhotoVM

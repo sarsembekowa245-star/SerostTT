@@ -1,0 +1,13 @@
+{
+    "moduleName": "df_preload_large_resource",
+    "projectPath": ":df_preload_large_resource",
+    "packageName": "com.ss.android.ugc.aweme.df_preload_large_resource",
+    "className": "com.zhiliaoapp.musically.generated.featurecheck.DynamicFeatureLoadProbe_df_preload_large_resource",
+    "soName": "",
+    "spiProviderProjects": [
+        
+    ],
+    "serviceKeys": [
+        
+    ]
+}

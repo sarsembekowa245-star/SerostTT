@@ -1,0 +1,13 @@
+{
+    "moduleName": "df_feed_biz",
+    "projectPath": ":df_feed_biz",
+    "packageName": "com.ss.android.ugc.aweme.df_feed_biz",
+    "className": "com.zhiliaoapp.musically.generated.featurecheck.DynamicFeatureLoadProbe_df_feed_biz",
+    "soName": "",
+    "spiProviderProjects": [
+        ":df_feed_biz"
+    ],
+    "serviceKeys": [
+        "com.ss.android.ugc.aweme.pipfeed.api.IPipFeedService"
+    ]
+}

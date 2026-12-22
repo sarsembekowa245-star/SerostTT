@@ -1,0 +1,18 @@
+{
+    "moduleName": "df_commerce",
+    "projectPath": ":df_commerce",
+    "packageName": "com.ss.android.ugc.aweme.df_commerce",
+    "className": "com.zhiliaoapp.musically.generated.featurecheck.DynamicFeatureLoadProbe_df_commerce",
+    "soName": "",
+    "spiProviderProjects": [
+        ":df_commerce"
+    ],
+    "serviceKeys": [
+        "com.ss.android.ugc.aweme.commerce.df.check.api.ICommerceDFConnectCheckService",
+        "com.ss.android.ugc.aweme.commerce.tech.api.layoutdetect.IFeedLayoutDetectorFactory",
+        "com.ss.android.ugc.aweme.commerce.tech.api.reusedetect.IFeedReuseDetectorFactory",
+        "com.ss.android.ugc.aweme.commerce.tech.api.viewtree.ICommerceViewTreeCollector",
+        "com.ss.android.ugc.aweme.commercialize.chatagent.api.ICommerceAgentRequestService",
+        "com.ss.android.ugc.aweme.commercialize.chatagent.api.ICommerceAgentService"
+    ]
+}

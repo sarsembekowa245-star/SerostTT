@@ -1,0 +1,979 @@
+[
+  {
+    "version": "v0.9",
+    "createSurface": {
+      "surfaceId": "search_a2ui_tako_travel_sheet_list",
+      "catalogId": "urn:ttgenui:catalog:myna:v1",
+      "config": {
+        "switches": {
+          "rtl_layout": true,
+          "system_font_scale": true
+        }
+      }
+    }
+  },
+  {
+    "version": "v0.9",
+    "updateComponents": {
+      "surfaceId": "search_a2ui_tako_travel_sheet_list",
+      "components": [
+        {
+          "id": "root",
+          "component": "List",
+          "direction": "vertical",
+          "children": {
+            "path": "/data/stops",
+            "componentId": "stop_row"
+          },
+          "styles": {
+            "width": "100%",
+            "height": "100%",
+            "padding": "12px 0",
+            "gap": "0",
+            "initial-scroll-index": {
+              "path": "/runtime/initial_scroll_index"
+            },
+            "initial-scroll-animated": "true"
+          }
+        },
+        {
+          "id": "day_heading",
+          "component": "Text",
+          "variant": "h3",
+          "if": {
+            "call": "evaluateMynaExpression",
+            "args": {
+              "value": "index == 0 && ${/runtime/is_single_day} != true && strcat(${/data/label}, ${/data/summary}) != ''"
+            }
+          },
+          "text": {
+            "call": "evaluateMynaExpression",
+            "args": {
+              "value": "strcat(${/data/summary})"
+            }
+          },
+          "styles": {
+            "padding": "0 24px 0 16px",
+            "padding-start": "16px",
+            "padding-end": "24px",
+            "font-size": "18px",
+            "font-weight": "700",
+            "line-height": "24px",
+            "color": "@tuxColor/UIText1",
+            "max-lines": 2,
+            "margin-bottom": "24px"
+          }
+        },
+        {
+          "id": "stop_row",
+          "component": "Column",
+          "children": [
+            "day_heading",
+            "poi_item"
+          ],
+          "styles": {
+            "width": "100%",
+            "gap": "0"
+          }
+        },
+        {
+          "id": "poi_item",
+          "component": "Column",
+          "children": [
+            "stop_card",
+            "stop_tail"
+          ],
+          "action": {
+            "functionCall": {
+              "call": "openSchema",
+              "args": {
+                "url": "aweme://poi/detail",
+                "router_params": {
+                  "call": "evaluateMynaExpression",
+                  "args": {
+                    "value": "makeMap('enter_component_name', 'itinerary_poi_item', 'poi_id', option(strcat(${poi_id}) != '', ${poi_id}, ${poi_info/poi_id_str}), 'id', option(strcat(${poi_id}) != '', ${poi_id}, ${poi_info/poi_id_str}), 'enter_from', 'tikbot_itinerary_detail', 'enter_method', 'tikbot_itinerary_poi_item', 'page_mode', '1', 'initial_poi_infra_enter_from', 'tikbot_itinerary_detail', 'initial_poi_infra_enter_method', 'tikbot_itinerary_poi_item', 'request_extra_info', '{\"enter_from\":\"tako\",\"poi_detail_page_mode\":1}')"
+                  }
+                },
+                "biz_log_extra": {
+                  "call": "evaluateMynaExpression",
+                  "args": {
+                    "value": "makeMap('enter_from', ${/extra/enter_from}, 'enter_method', ${/extra/enter_method}, 'process_id', ${/extra/process_id}, 'tako_session_id', ${/extra/tako_session_id}, 'tako_chat_id', ${/extra/tako_chat_id}, 'message_id', ${/extra/message_id}, 'map_card_id', ${/extra/map_card_id}, 'sub_process_id', ${/extra/sub_process_id}, 'action_item_id', ${/extra/action_item_id}, 'bot_id', ${/extra/bot_id}, 'screen_type', ${/extra/screen_type}, 'index', ${/extra/index}, 'is_mixed_layout', ${/extra/is_mixed_layout}, 'search_id', ${/extra/search_id}, 'search_result_id', ${/extra/search_result_id}, 'page_source', 'explore_map', 'action_type', 'click_poi_card', 'poi_id', ${poi_id_str}, 'rank', ${/extra/poi_rank}, 'has_tab', ${/extra/has_tab}, 'tab_type', ${/extra/tab_type}, 'tab_name', ${/extra/tab_name}, 'tab_index', ${/extra/tab_index})"
+                  }
+                },
+                "track_event": "tikbot_sub_page_response",
+                "track_params": {
+                  "call": "evaluateMynaExpression",
+                  "args": {
+                    "value": "makeMap('source_action', ${/extra/source_action}, 'enter_from', ${/extra/enter_from}, 'enter_method', ${/extra/enter_method}, 'process_id', ${/extra/process_id}, 'tako_session_id', ${/extra/tako_session_id}, 'tako_chat_id', ${/extra/tako_chat_id}, 'message_id', ${/extra/message_id}, 'map_card_id', ${/extra/map_card_id}, 'sub_process_id', ${/extra/sub_process_id}, 'action_item_id', ${/extra/action_item_id}, 'bot_id', ${/extra/bot_id}, 'screen_type', ${/extra/screen_type}, 'index', ${/extra/index}, 'is_mixed_layout', ${/extra/is_mixed_layout}, 'search_id', ${/extra/search_id}, 'search_result_id', ${/extra/search_result_id}, 'page_source', 'itinerary_detail', 'action_type', 'click_poi_item', 'poi_id', option(strcat(${poi_id}) != '', ${poi_id}, ${poi_info/poi_id_str}), 'rank', ${/extra/poi_rank}, 'has_tab', ${/extra/has_tab}, 'tab_type', ${/extra/tab_type}, 'tab_name', ${/extra/tab_name}, 'tab_index', ${/extra/tab_index})"
+                  }
+                }
+              }
+            }
+          },
+          "styles": {
+            "width": "100%",
+            "gap": "0"
+          }
+        },
+        {
+          "id": "stop_card",
+          "component": "Row",
+          "align": "stretch",
+          "children": [
+            "stop_timeline",
+            "stop_body"
+          ],
+          "activeStyles": {
+            "opacity": "0.6"
+          },
+          "onShow": {
+            "functionCall": {
+              "call": "trackEvent",
+              "args": {
+                "event": "tikbot_sub_page_show",
+                "params": {
+                  "call": "evaluateMynaExpression",
+                  "args": {
+                    "value": "makeMap('source_action', ${/extra/source_action}, 'source_poi_id', ${/extra/source_poi_id}, 'page_source', 'itinerary_detail', 'poi_id', ${poi_info/poi_id_str}, 'enter_from', ${/extra/enter_from}, 'enter_method', ${/extra/enter_method}, 'process_id', ${/extra/process_id}, 'tako_session_id', ${/extra/tako_session_id}, 'tako_chat_id', ${/extra/tako_chat_id}, 'message_id', ${/extra/message_id}, 'is_nimble', '0', 'picture_source', ${poi_info/picture_source}, 'is_mixed_layout', ${/extra/is_mixed_layout}, 'sub_process_id', ${/extra/sub_process_id}, 'bot_id', ${/extra/bot_id}, 'screen_type', ${/extra/screen_type}, 'index', ${/extra/index}, 'rank', ${/extra/poi_rank}, 'has_cover_image', option((${poi_info/img_url} != null && ${poi_info/img_url} != '') || (${poi_info/image_url} != null && ${poi_info/image_url} != ''),1,0), 'is_default_cover_image', option(${poi_info/is_fallback_header_icon} == 1,1,0), 'has_rating', option((${poi_info/recommend_score/no_score} != true && replaceAll(replaceAll(replaceAll(strcat(${poi_info/recommend_score/score}), ' ', ''), '\\n', ''), '\\t', '') != '') || (!(${poi_info/recommend_score/no_score} != true && replaceAll(replaceAll(replaceAll(strcat(${poi_info/recommend_score/score}), ' ', ''), '\\n', ''), '\\t', '') != '') && replaceAll(replaceAll(replaceAll(strcat(${poi_info/poi_rating}), ' ', ''), '\\n', ''), '\\t', '') != '' && ${poi_info/total_count_of_reviews} > 0) || replaceAll(replaceAll(replaceAll(replaceAll(strcat(${poi_info/poi_viewpoint_short_summary}), ' ', ''), '\\n', ''), '\\r', ''), '\\t', '') != '', 1, 0), 'rating_detail', option((${poi_info/recommend_score/no_score} != true && replaceAll(replaceAll(replaceAll(strcat(${poi_info/recommend_score/score}), ' ', ''), '\\n', ''), '\\t', '') != '') || (!(${poi_info/recommend_score/no_score} != true && replaceAll(replaceAll(replaceAll(strcat(${poi_info/recommend_score/score}), ' ', ''), '\\n', ''), '\\t', '') != '') && replaceAll(replaceAll(replaceAll(strcat(${poi_info/poi_rating}), ' ', ''), '\\n', ''), '\\t', '') != '' && ${poi_info/total_count_of_reviews} > 0), 'recommendation_score', option(replaceAll(replaceAll(replaceAll(replaceAll(strcat(${poi_info/poi_viewpoint_short_summary}), ' ', ''), '\\n', ''), '\\r', ''), '\\t', '') != '', 'ugc_content', 'unavailable')), 'has_tab', ${/extra/has_tab}, 'tab_type', ${/extra/tab_type}, 'tab_name', ${/extra/tab_name}, 'tab_index', ${/extra/tab_index})"
+                  }
+                }
+              }
+            }
+          },
+          "styles": {
+            "width": "100%",
+            "padding": "0 24px 0 16px",
+            "padding-start": "16px",
+            "padding-end": "24px",
+            "gap": "16px",
+            "background-color": {
+              "call": "evaluateMynaExpression",
+              "args": {
+                "value": "option(strcat(${poi_id}) != '' && strcat('poi:', ${poi_id}) == strcat('poi:', ${/runtime/highlight_poi_id}), '#25F4EE0F', '#00000000')"
+              }
+            }
+          }
+        },
+        {
+          "id": "stop_timeline",
+          "component": "Column",
+          "align": "center",
+          "children": [
+            "stop_badge",
+            "stop_divider"
+          ],
+          "styles": {
+            "width": "20px",
+            "flex-shrink": "0",
+            "gap": "0"
+          }
+        },
+        {
+          "id": "stop_badge",
+          "component": "Column",
+          "align": "center",
+          "justify": "center",
+          "children": [
+            "stop_number"
+          ],
+          "styles": {
+            "width": "20px",
+            "height": "20px",
+            "flex-shrink": "0",
+            "border-radius": "10px",
+            "background-color": {
+              "light": "#E9E9E9",
+              "dark": "#343434"
+            },
+            "gap": "0"
+          }
+        },
+        {
+          "id": "stop_number",
+          "component": "Text",
+          "variant": "caption",
+          "text": {
+            "call": "evaluateMynaExpression",
+            "args": {
+              "value": "strcat(index + 1)"
+            }
+          },
+          "styles": {
+            "font-size": "12px",
+            "font-weight": "600",
+            "line-height": "16px",
+            "color": "@tuxColor/UIText1",
+            "max-lines": 1
+          }
+        },
+        {
+          "id": "stop_divider",
+          "component": "Divider",
+          "axis": "vertical",
+          "weight": 1,
+          "if": {
+            "call": "evaluateMynaExpression",
+            "args": {
+              "value": "index + 1 < len(${/data/stops})"
+            }
+          },
+          "styles": {
+            "width": "1px",
+            "height": "auto",
+            "align-self": "center",
+            "margin": "4px 0 0",
+            "background-color": {
+              "light": "#00000014",
+              "dark": "#FFFFFF1F"
+            }
+          }
+        },
+        {
+          "id": "stop_body",
+          "component": "Column",
+          "align": "stretch",
+          "weight": 1,
+          "children": [
+            "stop_header",
+            "stop_title",
+            "stop_desc"
+          ],
+          "styles": {
+            "min-width": "0",
+            "padding-bottom": "12px",
+            "gap": "0"
+          }
+        },
+        {
+          "id": "stop_tail",
+          "component": "Row",
+          "align": "stretch",
+          "children": [
+            "stop_tail_timeline",
+            "stop_transit"
+          ],
+          "styles": {
+            "width": "100%",
+            "padding": "0 24px 0 16px",
+            "padding-start": "16px",
+            "padding-end": "24px",
+            "min-height": "12px",
+            "gap": "16px"
+          }
+        },
+        {
+          "id": "stop_tail_timeline",
+          "component": "Column",
+          "align": "center",
+          "children": [
+            "stop_tail_divider"
+          ],
+          "styles": {
+            "width": "20px",
+            "flex-shrink": "0",
+            "gap": "0"
+          }
+        },
+        {
+          "id": "stop_tail_divider",
+          "component": "Divider",
+          "axis": "vertical",
+          "weight": 1,
+          "if": {
+            "call": "evaluateMynaExpression",
+            "args": {
+              "value": "index + 1 < len(${/data/stops})"
+            }
+          },
+          "styles": {
+            "width": "1px",
+            "height": "auto",
+            "align-self": "center",
+            "margin": "0 0 4px",
+            "background-color": {
+              "light": "#00000014",
+              "dark": "#FFFFFF1F"
+            }
+          }
+        },
+        {
+          "id": "stop_header",
+          "component": "Row",
+          "align": "center",
+          "justify": "start",
+          "if": {
+            "call": "evaluateMynaExpression",
+            "args": {
+              "value": "len(${poi_info}) > 0"
+            }
+          },
+          "children": [
+            "poi_image",
+            "stop_info"
+          ],
+          "styles": {
+            "gap": "0"
+          }
+        },
+        {
+          "id": "stop_title",
+          "component": "Text",
+          "variant": "body",
+          "if": {
+            "call": "evaluateMynaExpression",
+            "args": {
+              "value": "len(${poi_info}) == 0"
+            }
+          },
+          "text": {
+            "path": "title"
+          },
+          "styles": {
+            "min-height": "20px",
+            "font-size": "15px",
+            "font-weight": "600",
+            "line-height": "20px",
+            "color": "@tuxColor/UIText1",
+            "max-lines": 1
+          }
+        },
+        {
+          "id": "poi_image",
+          "component": "Image",
+          "url": {
+            "path": "poi_info/img_url"
+          },
+          "fit": "cover",
+          "styles": {
+            "width": "48px",
+            "height": "48px",
+            "margin": "0 12px 0 0",
+            "margin-end": "12px",
+            "border-radius": "8px",
+            "border-width": "0.5px",
+            "border-color": "#0000000D",
+            "flex-shrink": "0"
+          },
+          "if": {
+            "call": "evaluateMynaExpression",
+            "args": {
+              "value": "replaceAll(replaceAll(replaceAll(strcat(${poi_info/poi_id_str}), ' ', ''), '\\n', ''), '\\t', '') != '' && replaceAll(replaceAll(replaceAll(strcat(${poi_info/img_url}), ' ', ''), '\\n', ''), '\\t', '') != ''"
+            }
+          }
+        },
+        {
+          "id": "stop_info",
+          "component": "Column",
+          "align": "stretch",
+          "justify": "start",
+          "weight": 1,
+          "styles": {
+            "gap": "0",
+            "min-width": "0"
+          },
+          "children": [
+            "poi_name",
+            "poi_details"
+          ]
+        },
+        {
+          "id": "poi_name",
+          "component": "Text",
+          "variant": "body",
+          "text": {
+            "call": "evaluateMynaExpression",
+            "args": {
+              "value": "option(replaceAll(replaceAll(replaceAll(strcat(${poi_info/poi_id_str}), ' ', ''), '\\n', ''), '\\t', '') != '' && replaceAll(replaceAll(replaceAll(strcat(${poi_info/poi_name}), ' ', ''), '\\n', ''), '\\t', '') != '', ${poi_info/poi_name}, ${title})"
+            }
+          },
+          "styles": {
+            "min-height": "20px",
+            "font-size": "15px",
+            "font-weight": "600",
+            "line-height": "20px",
+            "color": "@tuxColor/UIText1",
+            "max-lines": 1
+          }
+        },
+        {
+          "id": "poi_details",
+          "component": "Column",
+          "align": "stretch",
+          "if": {
+            "call": "evaluateMynaExpression",
+            "args": {
+              "value": "replaceAll(replaceAll(replaceAll(strcat(${poi_info/poi_id_str}), ' ', ''), '\\n', ''), '\\t', '') != ''"
+            }
+          },
+          "children": [
+            "rating_row",
+            "reviews_row",
+            "no_score_row"
+          ],
+          "styles": {
+            "gap": "0",
+            "min-width": "0"
+          }
+        },
+        {
+          "id": "rating_row",
+          "component": "Row",
+          "align": "center",
+          "justify": "start",
+          "if": {
+            "call": "evaluateMynaExpression",
+            "args": {
+              "value": "(${poi_info/recommend_score/no_score} != true && replaceAll(replaceAll(replaceAll(strcat(${poi_info/recommend_score/score}), ' ', ''), '\\n', ''), '\\t', '') != '') || (!(${poi_info/recommend_score/no_score} != true && replaceAll(replaceAll(replaceAll(strcat(${poi_info/recommend_score/score}), ' ', ''), '\\n', ''), '\\t', '') != '') && replaceAll(replaceAll(replaceAll(strcat(${poi_info/poi_rating}), ' ', ''), '\\n', ''), '\\t', '') != '' && ${poi_info/total_count_of_reviews} > 0)"
+            }
+          },
+          "styles": {
+            "min-height": "18px",
+            "gap": "0",
+            "margin-top": "4px",
+            "min-width": "0"
+          },
+          "children": [
+            "leaderboard_logo",
+            "recommend_star",
+            "legacy_star",
+            "recommend_score",
+            "legacy_score",
+            "rating_details"
+          ]
+        },
+        {
+          "id": "leaderboard_logo",
+          "component": "Image",
+          "url": {
+            "path": "poi_info/leaderboard_info/logo/uri"
+          },
+          "fit": "contain",
+          "if": {
+            "call": "evaluateMynaExpression",
+            "args": {
+              "value": "option(${poi_info/leaderboard_info/logo/url_list},true,false)"
+            }
+          },
+          "styles": {
+            "width": "55px",
+            "height": "18px",
+            "min-height": "18px",
+            "margin": "0 6px 0 0",
+            "margin-end": "6px",
+            "flex-shrink": "0"
+          }
+        },
+        {
+          "id": "recommend_star",
+          "component": "Icon",
+          "icon": "IconSmileStarFill",
+          "variant": "small",
+          "size": "14px",
+          "color": "@tuxColor/UITextPrimaryDisplay",
+          "if": {
+            "call": "evaluateMynaExpression",
+            "args": {
+              "value": "${poi_info/recommend_score/no_score} != true && replaceAll(replaceAll(replaceAll(strcat(${poi_info/recommend_score/score}), ' ', ''), '\\n', ''), '\\t', '') != ''"
+            }
+          },
+          "styles": {
+            "width": "14px",
+            "height": "14px",
+            "min-height": "14px",
+            "margin": "0 2px 0 0",
+            "margin-end": "2px",
+            "flex-shrink": "0"
+          }
+        },
+        {
+          "id": "legacy_star",
+          "component": "Icon",
+          "icon": "IconStarFill",
+          "variant": "small",
+          "size": "14px",
+          "color": "@tuxColor/CreationAdjustHSLYellow",
+          "if": {
+            "call": "evaluateMynaExpression",
+            "args": {
+              "value": "!(${poi_info/recommend_score/no_score} != true && replaceAll(replaceAll(replaceAll(strcat(${poi_info/recommend_score/score}), ' ', ''), '\\n', ''), '\\t', '') != '') && replaceAll(replaceAll(replaceAll(strcat(${poi_info/poi_rating}), ' ', ''), '\\n', ''), '\\t', '') != '' && ${poi_info/total_count_of_reviews} > 0"
+            }
+          },
+          "styles": {
+            "width": "14px",
+            "height": "14px",
+            "min-height": "14px",
+            "margin": "0 2px 0 0",
+            "margin-end": "2px",
+            "flex-shrink": "0"
+          }
+        },
+        {
+          "id": "recommend_score",
+          "component": "Text",
+          "variant": "body",
+          "text": {
+            "call": "evaluateMynaExpression",
+            "args": {
+              "value": "strcat(${poi_info/recommend_score/score})"
+            }
+          },
+          "if": {
+            "call": "evaluateMynaExpression",
+            "args": {
+              "value": "${poi_info/recommend_score/no_score} != true && replaceAll(replaceAll(replaceAll(strcat(${poi_info/recommend_score/score}), ' ', ''), '\\n', ''), '\\t', '') != ''"
+            }
+          },
+          "styles": {
+            "min-height": "17px",
+            "font-size": "13px",
+            "font-weight": "700",
+            "color": "@tuxColor/UIText1",
+            "max-lines": 1,
+            "flex-shrink": "0"
+          }
+        },
+        {
+          "id": "legacy_score",
+          "component": "Text",
+          "variant": "body",
+          "text": {
+            "call": "evaluateMynaExpression",
+            "args": {
+              "value": "strcat(${poi_info/poi_rating})"
+            }
+          },
+          "if": {
+            "call": "evaluateMynaExpression",
+            "args": {
+              "value": "!(${poi_info/recommend_score/no_score} != true && replaceAll(replaceAll(replaceAll(strcat(${poi_info/recommend_score/score}), ' ', ''), '\\n', ''), '\\t', '') != '') && replaceAll(replaceAll(replaceAll(strcat(${poi_info/poi_rating}), ' ', ''), '\\n', ''), '\\t', '') != '' && ${poi_info/total_count_of_reviews} > 0"
+            }
+          },
+          "styles": {
+            "min-height": "17px",
+            "font-size": "13px",
+            "font-weight": "700",
+            "color": "@tuxColor/UIText1",
+            "max-lines": 1,
+            "flex-shrink": "0"
+          }
+        },
+        {
+          "id": "rating_details",
+          "component": "Row",
+          "align": "center",
+          "justify": "start",
+          "weight": 1,
+          "styles": {
+            "min-height": "17px",
+            "gap": "0",
+            "min-width": "0"
+          },
+          "children": [
+            "recommend_desc",
+            "recommend_mentions",
+            "legacy_reviews"
+          ]
+        },
+        {
+          "id": "recommend_desc",
+          "component": "Text",
+          "variant": "body",
+          "text": {
+            "path": "poi_info/recommend_score/desc"
+          },
+          "if": {
+            "call": "evaluateMynaExpression",
+            "args": {
+              "value": "${poi_info/recommend_score/no_score} != true && replaceAll(replaceAll(replaceAll(strcat(${poi_info/recommend_score/score}), ' ', ''), '\\n', ''), '\\t', '') != '' && replaceAll(replaceAll(replaceAll(strcat(${poi_info/recommend_score/desc}), ' ', ''), '\\n', ''), '\\t', '') != ''"
+            }
+          },
+          "styles": {
+            "min-height": "17px",
+            "margin-start": "4px",
+            "font-size": "13px",
+            "font-weight": "600",
+            "color": "@tuxColor/UIText1",
+            "min-width": "0",
+            "max-lines": 1,
+            "flex-shrink": "1"
+          }
+        },
+        {
+          "id": "recommend_mentions",
+          "component": "Text",
+          "variant": "body",
+          "text": {
+            "call": "evaluateMynaExpression",
+            "args": {
+              "value": "option(get(strcat(${poi_info/recommend_score/mentioned_count_text}), 0) == '(' && get(strcat(${poi_info/recommend_score/mentioned_count_text}), len(strcat(${poi_info/recommend_score/mentioned_count_text})) - 1) == ')', toUpperCase(strcat(${poi_info/recommend_score/mentioned_count_text})), strcat('(', toUpperCase(strcat(${poi_info/recommend_score/mentioned_count_text})), ')'))"
+            }
+          },
+          "if": {
+            "call": "evaluateMynaExpression",
+            "args": {
+              "value": "${poi_info/recommend_score/no_score} != true && replaceAll(replaceAll(replaceAll(strcat(${poi_info/recommend_score/score}), ' ', ''), '\\n', ''), '\\t', '') != '' && replaceAll(replaceAll(replaceAll(strcat(${poi_info/recommend_score/mentioned_count_text}), '(', ''), ')', ''), ' ', '') != ''"
+            }
+          },
+          "styles": {
+            "min-height": "17px",
+            "margin-start": "4px",
+            "font-size": "13px",
+            "font-weight": "400",
+            "color": "@tuxColor/UIText2",
+            "max-lines": 1,
+            "flex-shrink": "0"
+          }
+        },
+        {
+          "id": "legacy_reviews",
+          "component": "Text",
+          "variant": "body",
+          "text": {
+            "call": "evaluateMynaExpression",
+            "args": {
+              "value": "strcat('(', option(strcat(${poi_info/total_count_of_reviews_display}) != '', ${poi_info/total_count_of_reviews_display}, ${poi_info/total_count_of_reviews}), ')')"
+            }
+          },
+          "if": {
+            "call": "evaluateMynaExpression",
+            "args": {
+              "value": "!(${poi_info/recommend_score/no_score} != true && replaceAll(replaceAll(replaceAll(strcat(${poi_info/recommend_score/score}), ' ', ''), '\\n', ''), '\\t', '') != '') && replaceAll(replaceAll(replaceAll(strcat(${poi_info/poi_rating}), ' ', ''), '\\n', ''), '\\t', '') != '' && ${poi_info/total_count_of_reviews} > 0"
+            }
+          },
+          "styles": {
+            "min-height": "17px",
+            "margin-start": "4px",
+            "font-size": "13px",
+            "font-weight": "400",
+            "color": "@tuxColor/UIText2",
+            "max-lines": 1,
+            "flex-shrink": "0"
+          }
+        },
+        {
+          "id": "reviews_row",
+          "component": "Row",
+          "align": "center",
+          "justify": "start",
+          "elif": {
+            "call": "evaluateMynaExpression",
+            "args": {
+              "value": "replaceAll(replaceAll(replaceAll(replaceAll(strcat(${poi_info/poi_viewpoint_short_summary}), ' ', ''), '\\n', ''), '\\r', ''), '\\t', '') != ''"
+            }
+          },
+          "styles": {
+            "min-height": "17px",
+            "gap": "0",
+            "margin-top": "4px",
+            "min-width": "0"
+          },
+          "children": [
+            "review_avatars",
+            "review_text"
+          ]
+        },
+        {
+          "id": "review_avatars",
+          "component": "AvatarStack",
+          "urls": {
+            "call": "evaluateMynaExpression",
+            "args": {
+              "value": "[${poi_info/poi_ugc_reviews/0/user_avatar_url}, ${poi_info/poi_ugc_reviews/1/user_avatar_url}, ${poi_info/poi_ugc_reviews/2/user_avatar_url}]"
+            }
+          },
+          "size": "x_small",
+          "stacking": "last_on_top",
+          "maxImageCount": 3,
+          "if": {
+            "call": "evaluateMynaExpression",
+            "args": {
+              "value": "option(${poi_info/poi_ugc_reviews},true,false)"
+            }
+          },
+          "styles": {
+            "margin-end": "4px",
+            "flex-shrink": "0"
+          }
+        },
+        {
+          "id": "review_text",
+          "component": "Text",
+          "variant": "body",
+          "text": {
+            "path": "poi_info/poi_viewpoint_short_summary"
+          },
+          "styles": {
+            "min-height": "17px",
+            "font-size": "13px",
+            "font-weight": "400",
+            "color": "@tuxColor/UIText2",
+            "min-width": "0",
+            "max-lines": 1,
+            "flex-shrink": "1"
+          }
+        },
+        {
+          "id": "no_score_row",
+          "component": "Row",
+          "align": "center",
+          "justify": "start",
+          "else": true,
+          "styles": {
+            "min-height": "17px",
+            "gap": "0",
+            "margin-top": "4px",
+            "min-width": "0"
+          },
+          "children": [
+            "no_score_text"
+          ]
+        },
+        {
+          "id": "no_score_text",
+          "component": "Text",
+          "variant": "body",
+          "text": {
+            "call": "evaluateMynaExpression",
+            "args": {
+              "value": "option(replaceAll(replaceAll(replaceAll(strcat(${poi_info/recommend_score/no_score_text}), ' ', ''), '\\n', ''), '\\t', '') != '', ${poi_info/recommend_score/no_score_text}, option(replaceAll(replaceAll(replaceAll(strcat(${poi_info/no_poi_rating_text}), ' ', ''), '\\n', ''), '\\t', '') != '', ${poi_info/no_poi_rating_text}, 'No score yet'))"
+            }
+          },
+          "styles": {
+            "min-height": "17px",
+            "font-size": "13px",
+            "font-weight": "400",
+            "color": "@tuxColor/UIText2",
+            "min-width": "0",
+            "max-lines": 1,
+            "flex-shrink": "1"
+          }
+        },
+        {
+          "id": "stop_desc",
+          "component": "ExpandableText",
+          "variant": "body",
+          "maxLines": 2,
+          "defaultExpanded": {
+            "call": "evaluateMynaExpression",
+            "args": {
+              "value": "strcat(${poi_id}) != '' && strcat(${poi_id}) == strcat(${/runtime/expand_poi_id})"
+            }
+          },
+          "if": {
+            "call": "evaluateMynaExpression",
+            "args": {
+              "value": "${/runtime/is_in_tako} != true && ((replaceAll(replaceAll(replaceAll(strcat(${desc}), ' ', ''), '\\n', ''), '\\t', '') != '') || (replaceAll(replaceAll(replaceAll(strcat(${time_range}), ' ', ''), '\\n', ''), '\\t', '') != ''))"
+            }
+          },
+          "text": {
+            "call": "evaluateMynaExpression",
+            "args": {
+              "value": "strcat(${time_range}, option((replaceAll(replaceAll(replaceAll(strcat(${time_range}), ' ', ''), '\\n', ''), '\\t', '') != '') && (replaceAll(replaceAll(replaceAll(strcat(${desc}), ' ', ''), '\\n', ''), '\\t', '') != ''), '  ', ''), ${desc})"
+            }
+          },
+          "spans": [
+            {
+              "text": {
+                "path": "time_range"
+              },
+              "styles": {
+                "font-weight": "600",
+                "margin": "0 6px 0 0",
+                "margin-start": "0",
+                "margin-end": "6px"
+              }
+            },
+            {
+              "text": {
+                "path": "desc"
+              }
+            }
+          ],
+          "styles": {
+            "width": "100%",
+            "margin-top": "8px",
+            "padding": "8px",
+            "border-radius": "6px",
+            "font-size": "13px",
+            "line-height": "16px",
+            "color": "@tuxColor/UIText2"
+          }
+        },
+        {
+          "id": "stop_transit",
+          "component": "Row",
+          "align": "center",
+          "justify": "start",
+          "weight": 1,
+          "if": {
+            "call": "evaluateMynaExpression",
+            "args": {
+              "value": "${/runtime/is_in_tako} != true && ((strcat(${transport_options/0/travel_mode}) != '' && strcat(${transport_options/0/duration}) != '') || (strcat(${transport_options/1/travel_mode}) != '' && strcat(${transport_options/1/duration}) != '') || (len(${transport_options}) == 0 && strcat(${transit/travel_mode}) != '' && strcat(${transit/duration}) != ''))"
+            }
+          },
+          "children": [
+            "transit_first",
+            "transit_option_divider",
+            "transit_second"
+          ],
+          "styles": {
+            "margin-top": "12px",
+            "margin-bottom": "24px",
+            "min-width": "0",
+            "gap": "0"
+          }
+        },
+        {
+          "id": "transit_first",
+          "component": "Row",
+          "align": "center",
+          "if": {
+            "call": "evaluateMynaExpression",
+            "args": {
+              "value": "strcat(option(len(${transport_options}) > 0, ${transport_options/0/travel_mode}, ${transit/travel_mode})) != '' && strcat(option(len(${transport_options}) > 0, ${transport_options/0/duration}, ${transit/duration})) != ''"
+            }
+          },
+          "children": [
+            "transit_first_icon",
+            "transit_first_text"
+          ],
+          "styles": {
+            "width": "auto",
+            "min-width": "0",
+            "flex-shrink": "1",
+            "gap": "0"
+          }
+        },
+        {
+          "id": "transit_first_icon",
+          "component": "Icon",
+          "variant": "small",
+          "size": "16px",
+          "icon": {
+            "call": "evaluateMynaExpression",
+            "args": {
+              "value": "get(makeMap('WALK', 'IconPersonWalkingStick', 'TRANSIT', 'IconBus', 'BUS', 'IconBus', 'DRIVE', 'IconCar', 'TAXI', 'IconCar', 'BICYCLE', 'IconBike'), toUpperCase(strcat(option(len(${transport_options}) > 0, ${transport_options/0/travel_mode}, ${transit/travel_mode}))))"
+            }
+          },
+          "if": {
+            "call": "evaluateMynaExpression",
+            "args": {
+              "value": "includes(['WALK', 'TRANSIT', 'BUS', 'DRIVE', 'TAXI', 'BICYCLE'], toUpperCase(strcat(option(len(${transport_options}) > 0, ${transport_options/0/travel_mode}, ${transit/travel_mode}))))"
+            }
+          },
+          "color": "@tuxColor/UIText2",
+          "styles": {
+            "width": "16px",
+            "height": "16px",
+            "margin-end": "4px",
+            "flex-shrink": "0"
+          }
+        },
+        {
+          "id": "transit_first_text",
+          "component": "Text",
+          "variant": "body",
+          "text": {
+            "call": "evaluateMynaExpression",
+            "args": {
+              "value": "strcat(option(includes(['WALK', 'TRANSIT', 'BUS', 'DRIVE', 'TAXI', 'BICYCLE', 'TWO_WHEELER'], toUpperCase(strcat(option(len(${transport_options}) > 0, ${transport_options/0/travel_mode}, ${transit/travel_mode})))), get(makeMap('WALK', 'Walk', 'TRANSIT', 'Transit', 'BUS', 'Bus', 'DRIVE', 'Drive', 'TAXI', 'Taxi', 'BICYCLE', 'Bicycle', 'TWO_WHEELER', 'Two-wheeler'), toUpperCase(strcat(option(len(${transport_options}) > 0, ${transport_options/0/travel_mode}, ${transit/travel_mode})))), option(len(${transport_options}) > 0, ${transport_options/0/travel_mode}, ${transit/travel_mode})), ': ', option(len(${transport_options}) > 0, ${transport_options/0/duration}, ${transit/duration}))"
+            }
+          },
+          "styles": {
+            "font-size": "13px",
+            "line-height": "18px",
+            "color": "@tuxColor/UIText2",
+            "min-width": "0",
+            "max-lines": 1
+          }
+        },
+        {
+          "id": "transit_option_divider",
+          "component": "Divider",
+          "axis": "vertical",
+          "if": {
+            "call": "evaluateMynaExpression",
+            "args": {
+              "value": "strcat(${transport_options/0/travel_mode}) != '' && strcat(${transport_options/0/duration}) != '' && strcat(${transport_options/1/travel_mode}) != '' && strcat(${transport_options/1/duration}) != ''"
+            }
+          },
+          "styles": {
+            "width": "1px",
+            "height": "10px",
+            "align-self": "center",
+            "margin": "0 10px",
+            "flex-shrink": "0",
+            "background-color": {
+              "light": "#00000014",
+              "dark": "#FFFFFF1F"
+            }
+          }
+        },
+        {
+          "id": "transit_second",
+          "component": "Row",
+          "align": "center",
+          "if": {
+            "call": "evaluateMynaExpression",
+            "args": {
+              "value": "strcat(${transport_options/1/travel_mode}) != '' && strcat(${transport_options/1/duration}) != ''"
+            }
+          },
+          "children": [
+            "transit_second_icon",
+            "transit_second_text"
+          ],
+          "styles": {
+            "width": "auto",
+            "min-width": "0",
+            "flex-shrink": "1",
+            "gap": "0"
+          }
+        },
+        {
+          "id": "transit_second_icon",
+          "component": "Icon",
+          "variant": "small",
+          "size": "16px",
+          "icon": {
+            "call": "evaluateMynaExpression",
+            "args": {
+              "value": "get(makeMap('WALK', 'IconPersonWalkingStick', 'TRANSIT', 'IconBus', 'BUS', 'IconBus', 'DRIVE', 'IconCar', 'TAXI', 'IconCar', 'BICYCLE', 'IconBike'), toUpperCase(strcat(${transport_options/1/travel_mode})))"
+            }
+          },
+          "if": {
+            "call": "evaluateMynaExpression",
+            "args": {
+              "value": "includes(['WALK', 'TRANSIT', 'BUS', 'DRIVE', 'TAXI', 'BICYCLE'], toUpperCase(strcat(${transport_options/1/travel_mode})))"
+            }
+          },
+          "color": "@tuxColor/UIText2",
+          "styles": {
+            "width": "16px",
+            "height": "16px",
+            "margin-end": "4px",
+            "flex-shrink": "0"
+          }
+        },
+        {
+          "id": "transit_second_text",
+          "component": "Text",
+          "variant": "body",
+          "text": {
+            "call": "evaluateMynaExpression",
+            "args": {
+              "value": "strcat(option(includes(['WALK', 'TRANSIT', 'BUS', 'DRIVE', 'TAXI', 'BICYCLE', 'TWO_WHEELER'], toUpperCase(strcat(${transport_options/1/travel_mode}))), get(makeMap('WALK', 'Walk', 'TRANSIT', 'Transit', 'BUS', 'Bus', 'DRIVE', 'Drive', 'TAXI', 'Taxi', 'BICYCLE', 'Bicycle', 'TWO_WHEELER', 'Two-wheeler'), toUpperCase(strcat(${transport_options/1/travel_mode}))), ${transport_options/1/travel_mode}), ': ', ${transport_options/1/duration})"
+            }
+          },
+          "styles": {
+            "font-size": "13px",
+            "line-height": "18px",
+            "color": "@tuxColor/UIText2",
+            "min-width": "0",
+            "max-lines": 1
+          }
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,13 @@
+{
+    "moduleName": "df_ve_codec",
+    "projectPath": ":df_ve_codec",
+    "packageName": "com.ss.android.ugc.ve.codec",
+    "className": "com.zhiliaoapp.musically.generated.featurecheck.DynamicFeatureLoadProbe_df_ve_codec",
+    "soName": "bytevc1enc10b",
+    "spiProviderProjects": [
+        
+    ],
+    "serviceKeys": [
+        
+    ]
+}

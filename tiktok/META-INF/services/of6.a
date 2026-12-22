@@ -1,0 +1,4 @@
+com.bytedance.pumbaa.app2app.App2AppAspect
+com.bytedance.pumbaapro.network.NetworkAspect
+com.bytedance.pumbaa.apicalling.systemapi.pumbaapro.SystemApiProAspect
+com.bytedance.pumbaa.apicalling.thirdsdk.pumbaapro.ThirdSdkProAspect

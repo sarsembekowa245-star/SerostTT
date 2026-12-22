@@ -1,0 +1,13 @@
+{
+    "moduleName": "df_kakao",
+    "projectPath": ":df_kakao",
+    "packageName": "com.ss.android.ugc.aweme.df_kakao",
+    "className": "com.zhiliaoapp.musically.generated.featurecheck.DynamicFeatureLoadProbe_df_kakao",
+    "soName": "dex_df_kakao",
+    "spiProviderProjects": [
+        ":df_kakao"
+    ],
+    "serviceKeys": [
+        "com.bytedance.tpsw.api.kakao.IKakaoService"
+    ]
+}

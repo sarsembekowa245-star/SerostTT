@@ -1,0 +1,13 @@
+{
+    "moduleName": "df_live_quic",
+    "projectPath": ":df_live_quic",
+    "packageName": "com.ss.android.ugc.i18n.quic",
+    "className": "com.zhiliaoapp.musically.generated.featurecheck.DynamicFeatureLoadProbe_df_live_quic",
+    "soName": "bytevc1enc",
+    "spiProviderProjects": [
+        
+    ],
+    "serviceKeys": [
+        
+    ]
+}

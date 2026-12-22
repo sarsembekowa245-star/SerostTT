@@ -1,0 +1,13 @@
+{
+    "moduleName": "df_live_cmaf",
+    "projectPath": ":df_live_cmaf",
+    "packageName": "com.ss.android.ugc.i18n.cmaf",
+    "className": "com.zhiliaoapp.musically.generated.featurecheck.DynamicFeatureLoadProbe_df_live_cmaf",
+    "soName": "ffmpeg_dashdec",
+    "spiProviderProjects": [
+        
+    ],
+    "serviceKeys": [
+        
+    ]
+}

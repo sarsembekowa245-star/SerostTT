@@ -1,0 +1,13 @@
+{
+    "moduleName": "df_pitaya",
+    "projectPath": ":df_pitaya",
+    "packageName": "com.ss.android.ugc.aweme.pitaya",
+    "className": "com.zhiliaoapp.musically.generated.featurecheck.DynamicFeatureLoadProbe_df_pitaya",
+    "soName": "AndroidPitayaCore",
+    "spiProviderProjects": [
+        
+    ],
+    "serviceKeys": [
+        
+    ]
+}

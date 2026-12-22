@@ -1,0 +1,178 @@
+[
+  {
+    "version": "v0.9",
+    "createSurface": {
+      "surfaceId": "search_a2ui_tako_travel_plan_overview",
+      "catalogId": "urn:ttgenui:catalog:myna:v1",
+      "config": {
+        "switches": {
+          "rtl_layout": true,
+          "system_font_scale": true
+        }
+      }
+    }
+  },
+  {
+    "version": "v0.9",
+    "updateComponents": {
+      "surfaceId": "search_a2ui_tako_travel_plan_overview",
+      "components": [
+        {
+          "id": "root",
+          "component": "Column",
+          "align": "stretch",
+          "children": {
+            "path": "/data/segments",
+            "componentId": "day_item"
+          },
+          "styles": {
+            "width": "100%",
+            "flex-shrink": "0",
+            "gap": "0"
+          }
+        },
+        {
+          "id": "day_item",
+          "component": "Column",
+          "align": "stretch",
+          "children": [
+            "day_entry",
+            "day_divider"
+          ],
+          "styles": {
+            "padding": "0 16px 16px",
+            "flex-shrink": "0",
+            "gap": "4px"
+          }
+        },
+        {
+          "id": "day_entry",
+          "component": "Card",
+          "child": "day_info",
+          "onShow": {
+            "functionCall": {
+              "call": "trackEvent",
+              "args": {
+                "event": "tikbot_media_card_show",
+                "params": {
+                  "call": "evaluateMynaExpression",
+                  "args": {
+                    "value": "mergeMap(makeMap('enter_from', ${/extra/enter_from}, 'enter_method', ${/extra/enter_method}, 'process_id', ${/extra/process_id}, 'tako_session_id', ${/extra/tako_session_id}, 'tako_chat_id', ${/extra/tako_chat_id}, 'message_id', ${/extra/message_id}, 'is_mixed_layout', ${/extra/is_mixed_layout}, 'sub_process_id', ${/extra/sub_process_id}, 'action_item_id', ${/extra/action_item_id}, 'bot_id', ${/extra/bot_id}, 'bot_type', ${/extra/bot_type}, 'screen_type', ${/extra/screen_type}, 'index', ${/extra/index}, 'response_type', ${/extra/response_type}, 'response_rank', ${/extra/response_rank}, 'search_id', ${/extra/search_id}, 'group_id', ${/extra/group_id}, 'inspiration_session_id', ${/extra/inspiration_session_id}, 'push_source', ${/extra/push_source}), makeMap('card_type', 'itinerary_card', 'report_level', 'itinerary_component', 'card_content_id', '', 'has_tab', ${/extra/has_tab}, 'tab_type', ${/extra/tab_type}, 'tab_name', ${/extra/tab_name}, 'tab_index', ${/extra/tab_index}, 'is_nimble', ${/extra/is_nimble}, 'stage_route_status_list', ${/extra/stage_route_status_list}))"
+                  }
+                }
+              }
+            },
+            "threshold": 0.5,
+            "deduplicate": true
+          },
+          "activeStyles": {
+            "opacity": "0.6"
+          },
+          "onLongClick": {
+            "functionCall": {
+              "call": "on_long_click"
+            }
+          },
+          "action": {
+            "event": {
+              "name": "on_card_click",
+              "context": {
+                "call_to_action": true,
+                "rank": {
+                  "call": "evaluateMynaExpression",
+                  "args": {
+                    "value": "index"
+                  }
+                },
+                "track_event": "tikbot_media_card_click",
+                "track_params": {
+                  "call": "evaluateMynaExpression",
+                  "args": {
+                    "value": "mergeMap(makeMap('enter_from', ${/extra/enter_from}, 'enter_method', ${/extra/enter_method}, 'process_id', ${/extra/process_id}, 'tako_session_id', ${/extra/tako_session_id}, 'tako_chat_id', ${/extra/tako_chat_id}, 'message_id', ${/extra/message_id}, 'is_mixed_layout', ${/extra/is_mixed_layout}, 'sub_process_id', ${/extra/sub_process_id}, 'action_item_id', ${/extra/action_item_id}, 'bot_id', ${/extra/bot_id}, 'bot_type', ${/extra/bot_type}, 'screen_type', ${/extra/screen_type}, 'index', ${/extra/index}, 'response_type', ${/extra/response_type}, 'response_rank', ${/extra/response_rank}, 'search_id', ${/extra/search_id}, 'group_id', ${/extra/group_id}, 'inspiration_session_id', ${/extra/inspiration_session_id}, 'push_source', ${/extra/push_source}), makeMap('card_type', 'itinerary_card', 'card_content_id', '', 'button_type', 'overview_detail', 'is_page', 0, 'has_tab', 1, 'tab_type', 'detail', 'tab_name', option(replaceAll(replaceAll(replaceAll(replaceAll(strcat(${label}), ' ', ''), '\\n', ''), '\\r', ''), '\\t', '') != '', ${label}, strcat('Day ', index + 1)), 'tab_index', index + 1, 'is_nimble', ${/extra/is_nimble}))"
+                  }
+                }
+              }
+            }
+          },
+          "styles": {
+            "border-width": "0",
+            "background-color": "#00000000",
+            "padding": "0",
+            "width": "100%",
+            "flex-shrink": "0"
+          }
+        },
+        {
+          "id": "day_info",
+          "component": "Column",
+          "align": "stretch",
+          "children": [
+            "day_title",
+            "day_stops"
+          ],
+          "styles": {
+            "min-width": "0",
+            "flex-shrink": "0",
+            "gap": "4px"
+          }
+        },
+        {
+          "id": "day_title",
+          "component": "Text",
+          "text": {
+            "call": "evaluateMynaExpression",
+            "args": {
+              "value": "option(strcat(${summary}) != '', strcat(${summary}), option(strcat(${label}) != '', ${label}, strcat('Day ', index + 1)))"
+            }
+          },
+          "styles": {
+            "font-size": "15px",
+            "font-weight": "600",
+            "color": "@tuxColor/UIText1",
+            "max-lines": 1
+          }
+        },
+        {
+          "id": "day_stops",
+          "component": "Text",
+          "text": {
+            "call": "evaluateMynaExpression",
+            "args": {
+              "value": "option(len(${stops}) > 0, listJoin(remove(listTransform(${stops}, option(strcat(item.title) != '', item.title, strcat(item.poi_info.poi_name))), ''), ' › '), '')"
+            }
+          },
+          "if": {
+            "call": "evaluateMynaExpression",
+            "args": {
+              "value": "option(len(${stops}) > 0, listJoin(remove(listTransform(${stops}, option(strcat(item.title) != '', item.title, strcat(item.poi_info.poi_name))), ''), ' › '), '') != ''"
+            }
+          },
+          "styles": {
+            "font-size": "12px",
+            "color": "@tuxColor/UIText3",
+            "margin-top": "4px"
+          }
+        },
+        {
+          "id": "day_divider",
+          "component": "Divider",
+          "if": {
+            "call": "evaluateMynaExpression",
+            "args": {
+              "value": "index + 1 < len(${/data/segments})"
+            }
+          },
+          "styles": {
+            "height": "1px",
+            "width": "100%",
+            "background-color": {
+              "light": "#00000014",
+              "dark": "#FFFFFF1F"
+            },
+            "margin": "6px 0 0"
+          }
+        }
+      ]
+    }
+  }
+]

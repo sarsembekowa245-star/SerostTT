@@ -1,0 +1,13 @@
+{
+    "moduleName": "df_oppo_push_install_test",
+    "projectPath": ":df_oppo_push_install_test",
+    "packageName": "com.ss.android.ugc.df.oppopush_install_test",
+    "className": "com.zhiliaoapp.musically.generated.featurecheck.DynamicFeatureLoadProbe_df_oppo_push_install_test",
+    "soName": "",
+    "spiProviderProjects": [
+        
+    ],
+    "serviceKeys": [
+        
+    ]
+}

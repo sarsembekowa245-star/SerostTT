@@ -1,0 +1,13 @@
+{
+    "moduleName": "df_preload_5",
+    "projectPath": ":df_preload_5",
+    "packageName": "com.ss.android.ugc.aweme.df_preload_5",
+    "className": "com.zhiliaoapp.musically.generated.featurecheck.DynamicFeatureLoadProbe_df_preload_5",
+    "soName": "",
+    "spiProviderProjects": [
+        
+    ],
+    "serviceKeys": [
+        
+    ]
+}

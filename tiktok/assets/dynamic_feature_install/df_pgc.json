@@ -1,0 +1,14 @@
+{
+    "moduleName": "df_pgc",
+    "projectPath": ":df_pgc",
+    "packageName": "com.ss.android.ugc.aweme.df_pgc",
+    "className": "com.zhiliaoapp.musically.generated.featurecheck.DynamicFeatureLoadProbe_df_pgc",
+    "soName": "",
+    "spiProviderProjects": [
+        ":df_pgc"
+    ],
+    "serviceKeys": [
+        "com.ss.android.ugc.aweme.IDetailPageOperatorService",
+        "com.ss.android.ugc.aweme.service.IPaidSeriesDetailAvailability"
+    ]
+}

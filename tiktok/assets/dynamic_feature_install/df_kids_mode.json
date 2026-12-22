@@ -1,0 +1,26 @@
+{
+    "moduleName": "df_kids_mode",
+    "projectPath": ":df_kids_mode",
+    "packageName": "com.ss.android.ugc.aweme.df_kids_mode",
+    "className": "com.zhiliaoapp.musically.generated.featurecheck.DynamicFeatureLoadProbe_df_kids_mode",
+    "soName": "dex_df_kids_mode",
+    "spiProviderProjects": [
+        ":df_kids_mode"
+    ],
+    "serviceKeys": [
+        "com.ss.android.ugc.aweme.compliance.api.settings.IKidsPumbaaSettingsService",
+        "com.ss.android.ugc.aweme.kids.api.account.IKidsAccountService",
+        "com.ss.android.ugc.aweme.kids.api.common.IKidsCommonService",
+        "com.ss.android.ugc.aweme.kids.api.common.IKidsPolicyNoticeService",
+        "com.ss.android.ugc.aweme.kids.api.music.IKidsMusicEntrance",
+        "com.ss.android.ugc.aweme.kids.api.screentime.IKidsScreenTimeService",
+        "com.ss.android.ugc.aweme.kids.common.services.IReportAwemeManager",
+        "com.ss.android.ugc.aweme.kids.compliance.IKidsSettingsService",
+        "com.ss.android.ugc.aweme.kids.discovery.api.IDiscoveryService",
+        "com.ss.android.ugc.aweme.kids.event.api.IKidsEventService",
+        "com.ss.android.ugc.aweme.kids.liked.api.IFavoriteService",
+        "com.ss.android.ugc.aweme.kids.profile.api.IProfileService",
+        "com.ss.android.ugc.aweme.kids.recommendfeed.api.IRecommendFeedService",
+        "com.ss.android.ugc.aweme.kids.setting.api.ISettingService"
+    ]
+}

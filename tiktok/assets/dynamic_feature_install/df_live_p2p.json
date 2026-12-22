@@ -1,0 +1,13 @@
+{
+    "moduleName": "df_live_p2p",
+    "projectPath": ":df_live_p2p",
+    "packageName": "com.ss.android.ugc.aweme.dflivep2p",
+    "className": "com.zhiliaoapp.musically.generated.featurecheck.DynamicFeatureLoadProbe_df_live_p2p",
+    "soName": "base_live",
+    "spiProviderProjects": [
+        
+    ],
+    "serviceKeys": [
+        
+    ]
+}

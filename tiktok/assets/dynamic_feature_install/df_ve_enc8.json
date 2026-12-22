@@ -1,0 +1,13 @@
+{
+    "moduleName": "df_ve_enc8",
+    "projectPath": ":df_ve_enc8",
+    "packageName": "com.ss.android.ugc.aweme.df_ve_enc8",
+    "className": "com.zhiliaoapp.musically.generated.featurecheck.DynamicFeatureLoadProbe_df_ve_enc8",
+    "soName": "vebytevc1enc8bwrapper",
+    "spiProviderProjects": [
+        
+    ],
+    "serviceKeys": [
+        
+    ]
+}

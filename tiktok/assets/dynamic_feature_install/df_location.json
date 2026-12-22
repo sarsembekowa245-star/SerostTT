@@ -1,0 +1,13 @@
+{
+    "moduleName": "df_location",
+    "projectPath": ":df_location",
+    "packageName": "com.ss.android.ugc.aweme.df_location",
+    "className": "com.zhiliaoapp.musically.generated.featurecheck.DynamicFeatureLoadProbe_df_location",
+    "soName": "dex_df_location",
+    "spiProviderProjects": [
+        ":df_location"
+    ],
+    "serviceKeys": [
+        "com.bytedance.i18n.location.api.LocationClient"
+    ]
+}

@@ -1,0 +1,14 @@
+{
+    "moduleName": "df_social_fi",
+    "projectPath": ":df_social_fi",
+    "packageName": "com.ss.android.ugc.aweme.df_social_fi",
+    "className": "com.zhiliaoapp.musically.generated.featurecheck.DynamicFeatureLoadProbe_df_social_fi",
+    "soName": "dex_df_social_fi",
+    "spiProviderProjects": [
+        ":df_social_fi"
+    ],
+    "serviceKeys": [
+        "com.ss.android.ugc.aweme.social.creation.api.addtostory.recommend.IS2SRecommendFeatureService",
+        "com.ss.android.ugc.aweme.story.guidecard.api.IStoryGuideCardDynamicService"
+    ]
+}

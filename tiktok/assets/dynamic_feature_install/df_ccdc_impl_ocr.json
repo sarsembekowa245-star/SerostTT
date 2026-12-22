@@ -1,0 +1,13 @@
+{
+    "moduleName": "df_ccdc_impl_ocr",
+    "projectPath": ":df_ccdc_impl_ocr",
+    "packageName": "com.ss.android.ugc.aweme.df_ccdc_impl_ocr",
+    "className": "com.zhiliaoapp.musically.generated.featurecheck.DynamicFeatureLoadProbe_df_ccdc_impl_ocr",
+    "soName": "dex_df_ccdc_impl_ocr",
+    "spiProviderProjects": [
+        
+    ],
+    "serviceKeys": [
+        
+    ]
+}

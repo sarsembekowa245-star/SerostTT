@@ -1,0 +1,1 @@
+{"config":[{"id":"should_run","filters":[{"name":"logic","result":"run","sub_filters":[[{"name":"device_check_result","value":"2","operator":"in"},{"name":"new_registered_user","value":"0,1","operator":"in"}]]}],"fallback_result":"not_run"}]}

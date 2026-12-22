@@ -1,0 +1,13 @@
+{
+    "moduleName": "df_a_dex",
+    "projectPath": ":df_a_dex",
+    "packageName": "com.ss.android.ugc.aweme.df_a_dex",
+    "className": "com.zhiliaoapp.musically.generated.featurecheck.DynamicFeatureLoadProbe_df_a_dex",
+    "soName": "",
+    "spiProviderProjects": [
+        
+    ],
+    "serviceKeys": [
+        
+    ]
+}

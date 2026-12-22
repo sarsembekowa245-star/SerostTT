@@ -1,0 +1,13 @@
+{
+    "moduleName": "df_pns_biz",
+    "projectPath": ":df_pns_biz",
+    "packageName": "com.ss.android.ugc.aweme.df_pns_biz",
+    "className": "com.zhiliaoapp.musically.generated.featurecheck.DynamicFeatureLoadProbe_df_pns_biz",
+    "soName": "dex_df_pns_biz",
+    "spiProviderProjects": [
+        ":df_pns_biz"
+    ],
+    "serviceKeys": [
+        "com.ss.android.ugc.aweme.pns.aab.event.api.IPNSAabEventService"
+    ]
+}

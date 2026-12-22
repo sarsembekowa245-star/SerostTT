@@ -1,0 +1,13 @@
+{
+    "moduleName": "df_rtc",
+    "projectPath": ":df_rtc",
+    "packageName": "com.ss.android.ugc.aweme.df_rtc",
+    "className": "com.zhiliaoapp.musically.generated.featurecheck.DynamicFeatureLoadProbe_df_rtc",
+    "soName": "dex_df_rtc",
+    "spiProviderProjects": [
+        
+    ],
+    "serviceKeys": [
+        
+    ]
+}

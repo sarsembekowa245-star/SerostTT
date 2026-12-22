@@ -1,0 +1,13 @@
+{
+    "moduleName": "df_tiktok_font_fallback",
+    "projectPath": ":df_tiktok_font_fallback",
+    "packageName": "com.ss.android.ugc.aweme.df_tiktok_font_fallback",
+    "className": "com.zhiliaoapp.musically.generated.featurecheck.DynamicFeatureLoadProbe_df_tiktok_font_fallback",
+    "soName": "",
+    "spiProviderProjects": [
+        
+    ],
+    "serviceKeys": [
+        
+    ]
+}

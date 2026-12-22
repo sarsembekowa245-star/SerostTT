@@ -1,0 +1,18 @@
+{
+    "moduleName": "df_music_dsp",
+    "projectPath": ":df_music_dsp",
+    "packageName": "com.ss.android.ugc.df.dsp",
+    "className": "com.zhiliaoapp.musically.generated.featurecheck.DynamicFeatureLoadProbe_df_music_dsp",
+    "soName": "dex_df_music_dsp",
+    "spiProviderProjects": [
+        ":df_music_dsp"
+    ],
+    "serviceKeys": [
+        "com.ss.android.ugc.aweme.dsp.service.IMusicDspService",
+        "com.ss.android.ugc.aweme.music.ablility.ICommonAbility",
+        "com.ss.android.ugc.aweme.music.addtodsp.ability.IMusicAddToDspAbility",
+        "com.ss.android.ugc.aweme.music.addtodsp.spi.IMusicAddToDspService",
+        "com.ss.android.ugc.aweme.music.discovery.spi.IMusicDiscoveryService",
+        "com.ss.android.ugc.aweme.music.service.IMusicAddToDspCoreService"
+    ]
+}

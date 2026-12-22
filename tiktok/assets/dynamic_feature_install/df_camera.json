@@ -1,0 +1,14 @@
+{
+    "moduleName": "df_camera",
+    "projectPath": ":df_camera",
+    "packageName": "com.ss.android.ugc.aweme.df_camera",
+    "className": "com.zhiliaoapp.musically.generated.featurecheck.DynamicFeatureLoadProbe_df_camera",
+    "soName": "NLEEditorJni_plugin",
+    "spiProviderProjects": [
+        ":df_camera"
+    ],
+    "serviceKeys": [
+        "com.ss.android.ugc.aweme.tools.integration.plugin.album.CreationAlbumPlatformPluginBridgeService",
+        "com.ss.android.ugc.aweme.tools.integration.plugin.integration.api.CreativeToolsAABInternalService"
+    ]
+}

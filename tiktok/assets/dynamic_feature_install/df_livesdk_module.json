@@ -1,0 +1,13 @@
+{
+    "moduleName": "df_livesdk_module",
+    "projectPath": ":df_livesdk_module",
+    "packageName": "com.ss.android.ugc.aweme.df_livesdk_module",
+    "className": "com.zhiliaoapp.musically.generated.featurecheck.DynamicFeatureLoadProbe_df_livesdk_module",
+    "soName": "dex_df_livesdk_module",
+    "spiProviderProjects": [
+        
+    ],
+    "serviceKeys": [
+        
+    ]
+}

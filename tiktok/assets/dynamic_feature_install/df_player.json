@@ -1,0 +1,13 @@
+{
+    "moduleName": "df_player",
+    "projectPath": ":df_player",
+    "packageName": "com.ss.android.ugc.aweme.player",
+    "className": "com.zhiliaoapp.musically.generated.featurecheck.DynamicFeatureLoadProbe_df_player",
+    "soName": "avmdlp2pv2",
+    "spiProviderProjects": [
+        
+    ],
+    "serviceKeys": [
+        
+    ]
+}

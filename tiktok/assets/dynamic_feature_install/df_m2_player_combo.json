@@ -1,0 +1,13 @@
+{
+    "moduleName": "df_m2_player_combo",
+    "projectPath": ":df_m2_player_combo",
+    "packageName": "com.ss.android.ugc.aweme.df_m2_player_combo",
+    "className": "com.zhiliaoapp.musically.generated.featurecheck.DynamicFeatureLoadProbe_df_m2_player_combo",
+    "soName": "preload-plugin",
+    "spiProviderProjects": [
+        ":df_m2_player_combo"
+    ],
+    "serviceKeys": [
+        "com.ss.android.ugc.aweme.video.IM2PlayerComboDFService"
+    ]
+}

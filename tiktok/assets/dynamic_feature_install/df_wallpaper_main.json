@@ -1,0 +1,13 @@
+{
+    "moduleName": "df_wallpaper_main",
+    "projectPath": ":df_wallpaper_main",
+    "packageName": "com.ss.android.ugc.aweme.df_wallpaper_main",
+    "className": "com.zhiliaoapp.musically.generated.featurecheck.DynamicFeatureLoadProbe_df_wallpaper_main",
+    "soName": "dex_df_wallpaper_main",
+    "spiProviderProjects": [
+        ":df_wallpaper_main"
+    ],
+    "serviceKeys": [
+        "com.ss.android.ugc.aweme.wallpaper.IWallpaperServiceApi"
+    ]
+}

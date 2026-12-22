@@ -1,0 +1,29 @@
+{
+    "moduleName": "df_pipo_bnpl",
+    "projectPath": ":df_pipo_bnpl",
+    "packageName": "com.ss.android.ugc.aweme.df_pipo_bnpl",
+    "className": "com.zhiliaoapp.musically.generated.featurecheck.DynamicFeatureLoadProbe_df_pipo_bnpl",
+    "soName": "dex_df_pipo_bnpl",
+    "spiProviderProjects": [
+        ":df_pipo_bnpl"
+    ],
+    "serviceKeys": [
+        "com.ss.android.ugc.aweme.bnpl.IBNPLService",
+        "com.ss.android.ugc.aweme.pipo.IGooglePayService",
+        "com.ss.android.ugc.aweme.pipo.auth.IPipoAuthGetLinkService",
+        "com.ss.android.ugc.aweme.pipo.cashier.IUnifiedCashierService",
+        "com.ss.android.ugc.aweme.pipo.cashier.autofill.IPipoAutofillService",
+        "com.ss.android.ugc.aweme.pipo.cashier.paymentcode.IPaymentCodePageService",
+        "com.ss.android.ugc.aweme.pipo.cashierdf.IPipoCashierDfService",
+        "com.ss.android.ugc.aweme.pipo.ccdc.internal.IPIPOClientAIOcrService",
+        "com.ss.android.ugc.aweme.pipo.ccdc.internal.IPIPOClientAIOcrServiceV2",
+        "com.ss.android.ugc.aweme.pipo.group.IPipoGroupRedPacketService",
+        "com.ss.android.ugc.aweme.pipo.group.IPipoRedPacketRouteService",
+        "com.ss.android.ugc.aweme.pipo.hybrid.ssp.IPipoSspPrewarmService",
+        "com.ss.android.ugc.aweme.pipo.postpayment.IPipoPostPaymentService",
+        "com.ss.android.ugc.aweme.pipo.transfer.IPipoP2pTransferService",
+        "com.ss.android.ugc.aweme.pipo.transfer.IPipoTransferPageService",
+        "com.ss.android.ugc.aweme.pipo.veritas.IPIPOVeritasService",
+        "com.ss.android.ugc.aweme.verify.df.IPipoVerifyCenterDfService"
+    ]
+}

@@ -1,0 +1,13 @@
+{
+    "moduleName": "df_gemini_nano",
+    "projectPath": ":df_gemini_nano",
+    "packageName": "com.ss.android.ugc.aweme.gemini.nano",
+    "className": "com.zhiliaoapp.musically.generated.featurecheck.DynamicFeatureLoadProbe_df_gemini_nano",
+    "soName": "dex_df_gemini_nano",
+    "spiProviderProjects": [
+        ":df_gemini_nano"
+    ],
+    "serviceKeys": [
+        "com.tiktok.android.bytenn.llm.IGeminiNanoSpi"
+    ]
+}

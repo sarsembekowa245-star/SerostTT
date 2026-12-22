@@ -1,0 +1,13 @@
+{
+    "moduleName": "df_c2pa_fake",
+    "projectPath": ":df_c2pa_fake",
+    "packageName": "com.ss.android.ugc.aweme.df_c2pa_fake",
+    "className": "com.zhiliaoapp.musically.generated.featurecheck.DynamicFeatureLoadProbe_df_c2pa_fake",
+    "soName": "dex_df_c2pa_fake",
+    "spiProviderProjects": [
+        
+    ],
+    "serviceKeys": [
+        
+    ]
+}

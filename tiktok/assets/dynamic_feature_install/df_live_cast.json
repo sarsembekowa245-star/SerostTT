@@ -1,0 +1,13 @@
+{
+    "moduleName": "df_live_cast",
+    "projectPath": ":df_live_cast",
+    "packageName": "com.ss.android.ugc.aweme.cast",
+    "className": "com.zhiliaoapp.musically.generated.featurecheck.DynamicFeatureLoadProbe_df_live_cast",
+    "soName": "bat",
+    "spiProviderProjects": [
+        ":df_live_cast"
+    ],
+    "serviceKeys": [
+        "com.ss.android.ugc.aweme.casting.api.ICastingService"
+    ]
+}
