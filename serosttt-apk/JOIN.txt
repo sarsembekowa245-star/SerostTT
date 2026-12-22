@@ -1,0 +1,10 @@
+﻿SerostTT - один APK, разложенный на части (каждая < 100 MB, чтобы GitHub принял файлы).
+
+Собрать обратно (Windows, cmd):
+  copy /b SerostTT-arm64.apk.part01+SerostTT-arm64.apk.part02+SerostTT-arm64.apk.part03+SerostTT-arm64.apk.part04 SerostTT-arm64.apk
+
+Linux/macOS:
+  cat SerostTT-arm64.apk.part* > SerostTT-arm64.apk
+
+Проверка целостности (SHA-256): 4be8494e1d2d83e37685e9da5da728d1d6cd4d539a43096400e1e58f1eff15a3
+Установите собранный APK на Android 6+ (arm64).
